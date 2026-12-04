@@ -3,6 +3,11 @@
 
 A Streaming video app purposed for job application assesment
 
+## Dev Environment
+Flutter version: 3.35.3 stable
+Dart version: 3.9.2
+Tested Device: Android
+
 ## How To Connect a testing device and Run This Project
 
 Before we execute any of these command, we need to specify which device will be running our flutter app, it's either Emulator or Physical Device.
