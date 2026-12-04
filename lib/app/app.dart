@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:video_streaming_app_assesment/core/utils/theme.dart';
 import 'package:video_streaming_app_assesment/features/home/presentation/pages/home_page.dart';
 
 class App extends StatelessWidget {
@@ -8,7 +9,7 @@ class App extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(useMaterial3: true, colorSchemeSeed: Colors.deepPurple),
+      theme: AppTheme.darkTheme,
       home: HomePage(),
     );
   }

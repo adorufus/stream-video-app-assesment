@@ -291,33 +291,21 @@ class _VideoDetailState extends State<VideoDetail> with WidgetsBindingObserver {
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: Column(
             children: [
-              SliderTheme(
-                data: SliderTheme.of(context).copyWith(
-                  activeTrackColor: Colors.deepOrangeAccent,
-                  inactiveTrackColor: Colors.white38,
-                  thumbColor: Colors.deepOrangeAccent,
-                  overlayColor: Colors.deepOrangeAccent.withValues(alpha: 0.2),
-                  trackHeight: 3,
-                  thumbShape: const RoundSliderThumbShape(
-                    enabledThumbRadius: 6,
-                  ),
-                ),
-                child: Slider(
-                  value: currentPosition,
-                  min: 0,
-                  max: maxDuration,
-                  onChangeStart: (_) {
-                    _hideControlsTimer?.cancel();
-                  },
-                  onChangeEnd: (_) {
-                    _startHideControlsTimer();
-                  },
-                  onChanged: (newPosition) {
-                    _controller.seekTo(
-                      Duration(milliseconds: newPosition.round()),
-                    );
-                  },
-                ),
+              Slider(
+                value: currentPosition,
+                min: 0,
+                max: maxDuration,
+                onChangeStart: (_) {
+                  _hideControlsTimer?.cancel();
+                },
+                onChangeEnd: (_) {
+                  _startHideControlsTimer();
+                },
+                onChanged: (newPosition) {
+                  _controller.seekTo(
+                    Duration(milliseconds: newPosition.round()),
+                  );
+                },
               ),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,

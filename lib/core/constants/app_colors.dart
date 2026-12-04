@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class AppColors {
-  static Color backgroudn = Color(0xff071521);
+  static Color background = Color(0xff071521);
   static Color surface = Color(0xff102536);
   static Color elevatedSurface = Color(0xff19384D);
   static Color primary = Color(0xff00B8D9);

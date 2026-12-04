@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:video_streaming_app_assesment/core/constants/app_colors.dart';
 import 'package:video_streaming_app_assesment/features/home/presentation/providers/video_provider.dart';
 import 'package:video_streaming_app_assesment/features/home/presentation/widgets/video_card.dart';
 
@@ -44,11 +45,11 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColors.background,
       appBar: AppBar(
         title: Text("Aplikasi Video Streaming"),
         automaticallyImplyLeading: false,
-        elevation: 2,
-        backgroundColor: Colors.white,
+        elevation: 10,
       ),
       body: SafeArea(
         child: Consumer<VideoProvider>(
