@@ -16,7 +16,7 @@ class VideoPlayerView extends StatefulWidget {
 
 class _VideoPlayerViewState extends State<VideoPlayerView>
     with WidgetsBindingObserver {
-  late final VideoPlayerController _controller;
+  late VideoPlayerController _controller;
 
   bool _hasError = false;
   bool _showControls = true;
@@ -38,10 +38,16 @@ class _VideoPlayerViewState extends State<VideoPlayerView>
   }
 
   Future<void> _initializePlayer() async {
+    setState(() {
+      _hasError = false;
+    });
+
     try {
       await _controller.initialize();
 
       if (!mounted) return;
+
+      _controller.addListener(_onPlayerValueChanged);
 
       setState(() {});
     } catch (e) {
@@ -51,6 +57,22 @@ class _VideoPlayerViewState extends State<VideoPlayerView>
         _hasError = true;
       });
     }
+  }
+
+  Future<void> _retryPlayer() async {
+    _hideControlsTimer?.cancel();
+
+    _controller.removeListener(_onPlayerValueChanged);
+    await _controller.dispose();
+
+    if (!mounted) return;
+
+    _controller = VideoPlayerController.networkUrl(
+      Uri.parse(widget.video.streamUrl),
+      videoPlayerOptions: VideoPlayerOptions(allowBackgroundPlayback: false),
+    );
+
+    await _initializePlayer();
   }
 
   void _toggleControls() {
@@ -180,7 +202,25 @@ class _VideoPlayerViewState extends State<VideoPlayerView>
 
   Widget _buildPlayerSurface() {
     if (_hasError) {
-      return const Center(child: Text('Unable to load video'));
+      return Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Icon(Icons.error_outline, color: Colors.white70, size: 40),
+            const SizedBox(height: 12),
+            const Text(
+              'Unable to load video',
+              style: TextStyle(color: Colors.white),
+            ),
+            const SizedBox(height: 16),
+            FilledButton.icon(
+              onPressed: _retryPlayer,
+              icon: const Icon(Icons.refresh),
+              label: const Text('Retry'),
+            ),
+          ],
+        ),
+      );
     }
 
     if (!_controller.value.isInitialized) {
@@ -222,9 +262,30 @@ class _VideoPlayerViewState extends State<VideoPlayerView>
 
     _hideControlsTimer?.cancel();
 
+    _controller.removeListener(_onPlayerValueChanged);
     _controller.dispose();
 
     super.dispose();
+  }
+
+  void _triggerTestError() {
+    _hideControlsTimer?.cancel();
+
+    setState(() {
+      _hasError = true;
+    });
+  }
+
+  void _onPlayerValueChanged() {
+    if (!_controller.value.isInitialized) return;
+
+    if (_controller.value.hasError && !_hasError) {
+      _hideControlsTimer?.cancel();
+
+      setState(() {
+        _hasError = true;
+      });
+    }
   }
 
   @override
@@ -244,12 +305,19 @@ class _VideoPlayerViewState extends State<VideoPlayerView>
           ),
         ),
 
-        if (isInitialized && !_hasError)
+        if (isInitialized && !_hasError) ...[
           VideoPlayerControls(
             controller: _controller,
             onSeekStart: _onSeekStart,
             onSeekEnd: _onSeekEnd,
           ),
+
+          TextButton.icon(
+            onPressed: _triggerTestError,
+            icon: const Icon(Icons.bug_report),
+            label: const Text('Trigger Test Error'),
+          ),
+        ],
       ],
     );
   }
